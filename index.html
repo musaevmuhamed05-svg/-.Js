@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebMaster — Личный кабинет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">⚡ WebMaster</div>
+
+        <div class="user-card">
+            <div class="avatar">W</div>
+            <div>
+                <h3 id="sideName">Пользователь</h3>
+                <small>Личный кабинет</small>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-btn active" data-page="home">🏠 Главная</button>
+            <button class="nav-btn" data-page="tasks">📋 Мои задачи</button>
+            <button class="nav-btn" data-page="notes">📝 Заметки</button>
+            <button class="nav-btn" data-page="finance">💰 Финансы</button>
+            <button class="nav-btn" data-page="calculator">🧮 Калькулятор</button>
+            <button class="nav-btn" data-page="profile">👤 Профиль</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>WebMaster v1.0</p>
+            <small>Ваш цифровой помощник</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Главная</h2>
+                <p id="currentDate"></p>
+            </div>
+            <div class="top-actions">
+                <span class="online">● Онлайн</span>
+                <div class="top-avatar">W</div>
+            </div>
+        </header>
+
+        <!-- ГЛАВНАЯ -->
+        <section class="page active" id="home">
+
+            <div class="welcome">
+                <div>
+                    <h1>Добро пожаловать, <span id="welcomeName">Пользователь</span>! 👋</h1>
+                    <p>Управляйте своими задачами, заметками и финансами в одном месте.</p>
+                </div>
+                <div class="welcome-icon">🚀</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card purple">
+                    <div class="stat-icon">📋</div>
+                    <p>Всего задач</p>
+                    <h2 id="totalTasks">0</h2>
+                    <small>Все ваши задачи</small>
+                </div>
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">✅</div>
+                    <p>Выполнено</p>
+                    <h2 id="completedTasks">0</h2>
+                    <small>Завершённые задачи</small>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="stat-icon">📝</div>
+                    <p>Заметки</p>
+                    <h2 id="totalNotes">0</h2>
+                    <small>Сохранённые записи</small>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">💰</div>
+                    <p>Баланс</p>
+                    <h2 id="totalBalance">0 сом</h2>
+                    <small>Ваш текущий баланс</small>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>📌 Последние задачи</h3>
+                        <button class="small-btn" data-go="tasks">Все задачи →</button>
+                    </div>
+                    <div id="recentTasks">
+                        <p class="empty">Пока нет задач</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>⚡ Быстрые действия</h3>
+                    <div class="quick-actions">
+                        <button onclick="quickTask()">➕ Добавить задачу</button>
+                        <button onclick="quickNote()">📝 Создать заметку</button>
+                        <button onclick="goPage('finance')">💰 Добавить финансы</button>
+                        <button onclick="goPage('calculator')">🧮 Открыть калькулятор</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel progress-panel">
+                <h3>📊 Прогресс выполнения задач</h3>
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+                <p id="progressText">Выполнено 0% задач</p>
+            </div>
+
+        </section>
+
+        <!-- ЗАДАЧИ -->
+        <section class="page" id="tasks">
+
+            <div class="section-heading">
+                <div>
+                    <h1>Мои задачи 📋</h1>
+                    <p>Создавайте задачи и следите за выполнением.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="taskForm" class="form-row">
+                    <input type="text" id="taskInput" placeholder="Введите новую задачу..." required>
+                    <select id="taskPriority">
+                        <option value="Обычный">Обычный</option>
+                        <option value="Важный">Важный</option>
+                        <option value="Срочный">Срочный</option>
+                    </select>
+                    <button class="primary-btn">+ Добавить</button>
+                </form>
+
+                <div class="filters">
+                    <button class="filter active" data-filter="all">Все</button>
+                    <button class="filter" data-filter="active">Активные</button>
+                    <button class="filter" data-filter="completed">Выполненные</button>
+                </div>
+
+                <div id="taskList"></div>
+            </div>
+
+        </section>
+
+        <!-- ЗАМЕТКИ -->
+        <section class="page" id="notes">
+
+            <div class="section-heading">
+                <div>
+                    <h1>Мои заметки 📝</h1>
+                    <p>Сохраняйте важные мысли и идеи.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="noteForm">
+                    <input type="text" id="noteTitle" placeholder="Название заметки..." required>
+                    <textarea id="noteText" placeholder="Напишите свою заметку..." required></textarea>
+                    <button class="primary-btn">+ Сохранить заметку</button>
+                </form>
+
+                <div id="notesList" class="notes-grid"></div>
+            </div>
+
+        </section>
+
+        <!-- ФИНАНСЫ -->
+        <section class="page" id="finance">
+
+            <div class="section-heading">
+                <div>
+                    <h1>Мои финансы 💰</h1>
+                    <p>Контролируйте доходы, расходы и баланс.</p>
+                </div>
+            </div>
+
+            <div class="finance-cards">
+                <div class="finance-card income">
+                    <p>Общий доход</p>
+                    <h2 id="incomeTotal">0 сом</h2>
+                    <span>📈 Ваши поступления</span>
+                </div>
+
+                <div class="finance-card expense">
+                    <p>Общие расходы</p>
+                    <h2 id="expenseTotal">0 сом</h2>
+                    <span>📉 Ваши траты</span>
+                </div>
+
+                <div class="finance-card balance">
+                    <p>Итоговый баланс</p>
+                    <h2 id="financeBalance">0 сом</h2>
+                    <span>💎 Ваши средства</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Добавить операцию</h3>
+                <form id="financeForm" class="finance-form">
+                    <input type="text" id="financeName" placeholder="Название операции" required>
+                    <input type="number" id="financeAmount" placeholder="Сумма (сом)" min="0.01" step="0.01" required>
+                    <select id="financeType">
+                        <option value="income">Доход</option>
+                        <option value="expense">Расход</option>
+                    </select>
+                    <button class="primary-btn">Добавить</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>История операций</h3>
+                <div id="financeList"></div>
+            </div>
+
+        </section>
+
+        <!-- КАЛЬКУЛЯТОР -->
+        <section class="page" id="calculator">
+
+            <div class="section-heading">
+                <div>
+                    <h1>Калькулятор 🧮</h1>
+                    <p>Простой калькулятор для ежедневных расчётов.</p>
+                </div>
+            </div>
+
+            <div class="calculator">
+                <input type="text" id="calcDisplay" value="0" readonly>
+
+                <div class="calc-buttons">
+                    <button class="clear" data-calc="clear">C</button>
+                    <button class="operator" data-calc="delete">⌫</button>
+                    <button class="operator" data-value="%">%</button>
+                    <button class="operator" data-value="/">÷</button>
+
+                    <button data-value="7">7</button>
+                    <button data-value="8">8</button>
+                    <button data-value="9">9</button>
+                    <button class="operator" data-value="*">×</button>
+
+                    <button data-value="4">4</button>
+                    <button data-value="5">5</button>
+                    <button data-value="6">6</button>
+                    <button class="operator" data-value="-">−</button>
+
+                    <button data-value="1">1</button>
+                    <button data-value="2">2</button>
+                    <button data-value="3">3</button>
+                    <button class="operator" data-value="+">+</button>
+
+                    <button class="zero" data-value="0">0</button>
+                    <button data-value=".">.</button>
+                    <button class="equal" data-calc="equal">=</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ПРОФИЛЬ -->
+        <section class="page" id="profile">
+
+            <div class="section-heading">
+                <div>
+                    <h1>Мой профиль 👤</h1>
+                    <p>Настройте информацию о себе.</p>
+                </div>
+            </div>
+
+            <div class="panel profile-panel">
+                <div class="profile-avatar">W</div>
+                <h2 id="profileDisplayName">Пользователь</h2>
+                <p>Участник WebMaster</p>
+
+                <form id="profileForm">
+                    <label>Ваше имя</label>
+                    <input type="text" id="profileName" placeholder="Введите имя" required>
+
+                    <label>Электронная почта</label>
+                    <input type="email" id="profileEmail" placeholder="example@mail.com">
+
+                    <label>О себе</label>
+                    <textarea id="profileAbout" placeholder="Расскажите немного о себе..."></textarea>
+
+                    <button class="primary-btn">Сохранить профиль</button>
+                </form>
+            </div>
+
+            <div class="panel danger-panel">
+                <h3>⚙️ Управление данными</h3>
+                <p>Вы можете удалить все сохранённые данные приложения.</p>
+                <button class="danger-btn" id="clearData">Удалить все данные</button>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 WebMaster. Создано на HTML, CSS и JavaScript.</p>
+            <p>Ваши данные хранятся локально в браузере 🔒</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
